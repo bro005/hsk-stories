@@ -11,6 +11,57 @@ let activeWord = null;
 let currentPage = 1;
 const storiesPerPage = 10;
 
+// STORY LOADING: each story is its own file, for example hsk1/one-cat-three-homes.js
+const STORY_LIST = window.STORY_LIST || {};
+const storyCache = new Map();   // stories that are already loaded
+let openRequest = 0;            // lets a late download be ignored if the reader has moved on
+
+function levelFolder(level) { return Number(level) === 7 ? "free-reading" : `hsk${level}`; }
+
+// Every story file calls loadStory({...})
+window.loadStory = (story) => { document.currentScript._story = story; };
+
+function fetchStory(level, file) {
+    const path = `${levelFolder(level)}/${file}`;
+    if (storyCache.has(path)) return Promise.resolve(storyCache.get(path));
+    return new Promise((resolve, reject) => {
+        const el = document.createElement("script");
+        el.src = path;
+        el.onload = () => {
+            el.remove();
+            if (!el._story) { reject(new Error(`${path} has a mistake in it`)); return; }
+            storyCache.set(path, el._story);
+            resolve(el._story);
+        };
+        el.onerror = () => { el.remove(); reject(new Error(`${path} was not found`)); };
+        document.body.appendChild(el);
+    });
+}
+
+async function openStory(level, file, chapterIndex = null) {
+    const request = ++openRequest;
+    hideTooltip();
+    contentEl.classList.remove("grid-mode");
+    contentEl.innerHTML = `<p style="color: var(--text-light); text-align: center; margin: 20px 0;">Loading story...</p>`;
+    try {
+        const book = await fetchStory(level, file);
+        if (request !== openRequest) return;
+        const chapter = chapterIndex === null ? null : book.chapters[chapterIndex];
+        if (chapter) renderChapterContent(book, chapter, file, chapterIndex);
+        else renderChaptersList(book, file);
+    } catch (error) {
+        console.error(error);
+        if (request !== openRequest) return;
+        contentEl.innerHTML = `<button class="btn-back" data-action="back-to-books">← Back to Books</button>
+            <p style="color: var(--text-light); text-align: center; margin: 20px 0;">This story could not be loaded. Please check your connection and try again.</p>`;
+    }
+}
+
+function setLevel(level) {
+    currentLevel = Number(level);
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', Number(t.dataset.level) === currentLevel));
+}
+
 // 2. INITIALIZATION (Tabs)
 const tabColors = ['#22c55e', '#84cc16', '#eab308', '#f97316', '#ef4444', '#b91c1c', '#f59e0b'];
 for (let i = 1; i <= 7; i++) {
@@ -21,9 +72,7 @@ for (let i = 1; i <= 7; i++) {
     btn.style.setProperty('--tab-color', tabColors[i-1]);
     btn.dataset.level = i;
     btn.onclick = () => {
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        btn.classList.add('active');
-        currentLevel = i;
+        setLevel(i);
         currentPage = 1; // Reset page when switching levels
         renderStoriesList();
     };
@@ -32,6 +81,7 @@ for (let i = 1; i <= 7; i++) {
 
 // 3. RENDER FUNCTIONS
 function renderStoriesList() {
+    openRequest++;
     hideTooltip();
     if (typeof stopFullStory === 'function') stopFullStory();
     contentEl.innerHTML = "";
@@ -42,7 +92,7 @@ function renderStoriesList() {
     const resumeBtn = document.getElementById("resume-btn");
     if (resumeBtn) resumeBtn.remove();
 
-    const levelStories = (typeof STORIES !== 'undefined' && STORIES[currentLevel]) ? STORIES[currentLevel] : [];
+    const levelStories = STORY_LIST[currentLevel] || [];
     if (levelStories.length === 0) {
         contentEl.innerHTML = `<p style="color: #64748b; text-align: center; margin-top: 20px; grid-column: 1 / -1;">No books here yet.</p>`;
         return;
@@ -55,8 +105,6 @@ function renderStoriesList() {
     const storiesToDisplay = levelStories.slice(startIndex, endIndex);
 
     storiesToDisplay.forEach((book, index) => {
-        const actualBookIndex = startIndex + index;
-
         const item = document.createElement("div");
         item.className = "story-item";
         item.style.animationDelay = `${index * 0.05}s`;
@@ -67,12 +115,11 @@ function renderStoriesList() {
                 <p style="font-size: 14px; color: var(--text-light); margin-top: 8px; line-height: 1.5;">${book.description}</p>
             </div>
             <div style="margin-top: 15px;">
-                <span style="font-size: 12px; color: var(--primary); font-weight: bold; background: rgba(79, 70, 229, 0.1); padding: 4px 8px; border-radius: 6px;">Chapters: ${book.chapters.length}</span>
+                <span style="font-size: 12px; color: var(--primary); font-weight: bold; background: rgba(79, 70, 229, 0.1); padding: 4px 8px; border-radius: 6px;">Chapters: ${book.chapters}</span>
             </div>
         `;
         item.dataset.action = "open-book";
-        item._bookData = book; 
-        item._bookIndex = actualBookIndex; 
+        item._file = book.file;
         contentEl.appendChild(item);
     });
 
@@ -142,7 +189,8 @@ function scrollToTop() {
     window.scrollTo({ top: y, behavior: 'smooth' });
 }
 
-function renderChaptersList(book, bookIndex) {
+function renderChaptersList(book, file) {
+    hideTooltip();
     contentEl.innerHTML = "";
     contentEl.classList.remove("grid-mode"); 
 
@@ -162,20 +210,21 @@ function renderChaptersList(book, bookIndex) {
         item.className = "chapter-item";
         item.innerHTML = `<h3>${chapter.title}</h3>`;
         item.dataset.action = "open-chapter";
-        item._chapterData = chapter; item._bookData = book; item._bookIndex = bookIndex; item._chapterIndex = index;
+        item._chapterData = chapter; item._bookData = book; item._file = file; item._chapterIndex = index;
         contentEl.appendChild(item);
     });
 }
 
-function renderChapterContent(book, chapter, bookIndex, chapterIndex) {
+function renderChapterContent(book, chapter, file, chapterIndex) {
+    hideTooltip();
     contentEl.innerHTML = "";
     contentEl.classList.remove("grid-mode");
 
-    saveProgress(currentLevel, bookIndex, chapterIndex);
+    saveProgress(currentLevel, file, chapterIndex, chapter.title);
 
     const backBtn = document.createElement("button");
     backBtn.className = "btn-back"; backBtn.textContent = "← Chapters List"; backBtn.dataset.action = "back-to-chapters";
-    backBtn._bookData = book; backBtn._bookIndex = bookIndex;
+    backBtn._bookData = book; backBtn._file = file;
     contentEl.appendChild(backBtn);
 
     const title = document.createElement("h2");
@@ -230,14 +279,9 @@ function getTone(pinyin) {
 }
 
 function showTooltip(wordEl) {
-    let pinyinHtml = "";
     const text = wordEl.textContent;
-    if (window.pinyinPro) {
-        const pinyinArray = pinyinPro.pinyin(text, { type: 'array', toneType: 'symbol' });
-        pinyinHtml = pinyinArray.map(py => `<span class="tone-${getTone(py)}">${py}</span>`).join(" ");
-    } else {
-        pinyinHtml = `<span class="tone-${getTone(wordEl.dataset.pinyin)}">${wordEl.dataset.pinyin}</span>`;
-    }
+    // Use the pinyin written in the story, so the tooltip always matches the text
+    const pinyinHtml = wordEl.dataset.pinyin.split(" ").map(py => `<span class="tone-${getTone(py)}">${py}</span>`).join(" ");
 
     tooltipEl.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap: 10px;">
@@ -261,30 +305,24 @@ function hideTooltip() {
     if (activeWord) { activeWord.classList.remove("active"); activeWord = null; }
 }
 
-const audioCache = new Map();
-async function playAudio(text) {
-    if (typeof stopFullStory === 'function') stopFullStory(); 
-    if (audioCache.has(text)) { new Audio(audioCache.get(text)).play(); return; }
-    try {
-        const tts = new EdgeTTS();
-        const audioBlob = await tts.synthesize({ text: text, voice: 'zh-CN-XiaoxiaoNeural', rate: '-10%' });
-        const audioUrl = URL.createObjectURL(audioBlob);
-        audioCache.set(text, audioUrl);
-        new Audio(audioUrl).play();
-    } catch (error) {
-        console.error("TTS failed", error);
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'zh-CN'; window.speechSynthesis.speak(utterance);
-    }
+function chineseVoice() {
+    return window.speechSynthesis.getVoices().find(v => /^zh[-_]CN/i.test(v.lang));
+}
+function playAudio(text) {
+    stopFullStory();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'zh-CN';
+    const voice = chineseVoice();
+    if (voice) utterance.voice = voice;
+    window.speechSynthesis.speak(utterance);
 }
 
 // 5. EVENT DELEGATION
 contentEl.addEventListener("click", (event) => {
     const wordEl = event.target.closest(".word");
-    if (wordEl) {
+    if (wordEl && wordEl.dataset.pinyin) {
         event.stopPropagation(); showTooltip(wordEl);
-        if (wordEl.dataset.pinyin) playAudio(wordEl.textContent);
+        playAudio(wordEl.textContent);
         return;
     }
     const sentenceBlock = event.target.closest(".sentence-block");
@@ -293,10 +331,10 @@ contentEl.addEventListener("click", (event) => {
     const actionTarget = event.target.closest("[data-action]");
     if (actionTarget) {
         const action = actionTarget.dataset.action;
-        if (action === "open-book") renderChaptersList(actionTarget._bookData, actionTarget._bookIndex);
-        else if (action === "open-chapter") renderChapterContent(actionTarget._bookData, actionTarget._chapterData, actionTarget._bookIndex, actionTarget._chapterIndex);
+        if (action === "open-book") openStory(currentLevel, actionTarget._file);
+        else if (action === "open-chapter") renderChapterContent(actionTarget._bookData, actionTarget._chapterData, actionTarget._file, actionTarget._chapterIndex);
         else if (action === "back-to-books") renderStoriesList();
-        else if (action === "back-to-chapters") renderChaptersList(actionTarget._bookData, actionTarget._bookIndex);
+        else if (action === "back-to-chapters") renderChaptersList(actionTarget._bookData, actionTarget._file);
     }
 });
 
@@ -313,22 +351,23 @@ document.addEventListener("click", (event) => {
 window.addEventListener("resize", hideTooltip);
 
 // 6. PROGRESS SAVING
-function saveProgress(level, bookIndex, chapterIndex) { localStorage.setItem("hskProgress", JSON.stringify({ level, bookIndex, chapterIndex })); }
+// The story's file name is saved, so adding or moving stories never breaks "Continue"
+function saveProgress(level, file, chapterIndex, chapterTitle) { localStorage.setItem("hskProgress", JSON.stringify({ level, file, chapterIndex, chapterTitle })); }
 function checkForProgress() {
     const saved = localStorage.getItem("hskProgress"); if (!saved) return;
     try {
         const progress = JSON.parse(saved);
-        if (STORIES[progress.level] && STORIES[progress.level][progress.bookIndex]) {
-            const book = STORIES[progress.level][progress.bookIndex];
-            const chapter = book.chapters[progress.chapterIndex];
-            if (chapter) {
-                const resumeBtn = document.createElement("div");
-                resumeBtn.className = "resume-banner";
-                resumeBtn.innerHTML = `<span>👋 Welcome back! You were reading <b>${chapter.title}</b>.</span><button class="btn-resume">Continue</button>`;
-                contentEl.prepend(resumeBtn);
-                resumeBtn.querySelector("button").addEventListener("click", () => renderChapterContent(book, chapter, progress.bookIndex, progress.chapterIndex));
-            }
-        }
+        const known = (STORY_LIST[progress.level] || []).some(book => book.file === progress.file);
+        if (!known) return;
+        const resumeBtn = document.createElement("div");
+        resumeBtn.className = "resume-banner";
+        resumeBtn.innerHTML = `<span>👋 Welcome back! You were reading <b>${progress.chapterTitle}</b>.</span><button class="btn-resume">Continue</button>`;
+        contentEl.prepend(resumeBtn);
+        resumeBtn.querySelector("button").addEventListener("click", () => {
+            setLevel(progress.level);
+            currentPage = 1;
+            openStory(progress.level, progress.file, progress.chapterIndex);
+        });
     } catch (e) { console.error(e); }
 }
 
@@ -383,8 +422,7 @@ function playFullStory() {
     window.speechSynthesis.cancel(); 
     fullStoryUtterance = new SpeechSynthesisUtterance(fullStoryText);
     fullStoryUtterance.lang = "zh-CN"; fullStoryUtterance.rate = parseFloat(speedSlider.value);
-    const voices = window.speechSynthesis.getVoices();
-    const zhVoice = voices.find(v => v.lang.includes('zh-CN') || v.lang.includes('zh_CN'));
+    const zhVoice = chineseVoice();
     if (zhVoice) fullStoryUtterance.voice = zhVoice;
     fullStoryUtterance.onboundary = (event) => {
         if (event.name === 'word' || event.name === 'sentence') {
@@ -394,21 +432,22 @@ function playFullStory() {
             if (currentMap && currentMap.element) currentMap.element.classList.add('reading-highlight');
         }
     };
-    fullStoryUtterance.onend = resetPlayerUI; fullStoryUtterance.onerror = resetPlayerUI;
+    const thisUtterance = fullStoryUtterance;
+    const finished = () => { if (thisUtterance === fullStoryUtterance) resetPlayerUI(); };
+    fullStoryUtterance.onend = finished; fullStoryUtterance.onerror = finished;
     window.speechSynthesis.speak(fullStoryUtterance);
     isPlayingFullStory = true; btnPlayPause.textContent = "⏸️ Pause";
 }
 function pauseFullStory() { if (window.speechSynthesis.speaking) { window.speechSynthesis.pause(); isPaused = true; btnPlayPause.textContent = "▶️ Resume"; } }
 function stopFullStory() { window.speechSynthesis.cancel(); resetPlayerUI(); }
 function resetPlayerUI() { isPlayingFullStory = false; isPaused = false; btnPlayPause.textContent = "▶️ Play"; document.querySelectorAll('.reading-highlight').forEach(el => el.classList.remove('reading-highlight')); }
-btnPlayPause.addEventListener("click", () => { if (isPlayingFullStory) pauseFullStory(); else playFullStory(); });
+btnPlayPause.addEventListener("click", () => { if (isPlayingFullStory && !isPaused) pauseFullStory(); else playFullStory(); });
 btnStop.addEventListener("click", stopFullStory);
 speedSlider.addEventListener("input", (e) => { speedLabel.textContent = `${e.target.value}x`; if (isPlayingFullStory && !isPaused) { stopFullStory(); playFullStory(); } });
 
 // 9. START APP & TOGGLES
 window.onload = () => { 
-    if(typeof STORIES !== 'undefined') { renderStoriesList(); checkForProgress(); renderFlashcards(); } 
-    else { contentEl.innerHTML = "<p style='color: red;'>Error: stories.js not found.</p>"; }
+    renderStoriesList(); checkForProgress(); renderFlashcards();
 
     const titleEl = document.querySelector('header h1');
     if (titleEl) {

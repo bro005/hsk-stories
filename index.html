@@ -20,7 +20,7 @@
                 <label class="switch">
                     <input type="checkbox" id="pinyin-toggle">
                     <span class="slider"></span>
-                    <span class="toggle-label">Pinyin Reading Mode</span>
+                    <span class="toggle-label">Hide Pinyin</span>
                 </label>
             </div>
 
@@ -68,19 +68,15 @@
     </div>
 
     <!-- === SCRIPTS === -->
-    <script src="stories.js"></script>
-    <script src="hsk1.js"></script>
-    <script src="hsk2.js"></script>
-    <script src="hsk3.js"></script>
-    <script src="hsk4.js"></script>
-    <script src="hsk5.js"></script>
-    <script src="hsk6.js"></script>
-    <script src="free-reading.js"></script>
-    
-    <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.18.2/dist/index.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/edge-tts-universal@latest/dist/edge-tts-universal.min.js"></script>
-    
-    <!-- Обязательно поменяй на v=35 -->
-    <script src="script.js?v=46"></script>
+    <!-- Lists of stories. Each story file is loaded only when a reader opens it. -->
+    <script src="hsk1/index.js"></script>
+    <script src="hsk2/index.js"></script>
+    <script src="hsk3/index.js"></script>
+    <script src="hsk4/index.js"></script>
+    <script src="hsk5/index.js"></script>
+    <script src="hsk6/index.js"></script>
+    <script src="free-reading/index.js"></script>
+
+    <script src="script.js?v=47"></script>
 </body>
 </html>
