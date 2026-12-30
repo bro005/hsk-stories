@@ -18,6 +18,7 @@ STORY FORMAT (see example-hsk1.txt)
     WORD: 译 = yì | to translate        pinyin and meaning
     ALLOW: 沙漠                          new word above the level, on purpose
     # 第一章：早饭 | Dì yī zhāng: Zǎo fàn | Chapter 1: Breakfast
+    FOCUS: 地图 停 帽子                  words this chapter teaches (8-10 in a book chapter)
     小雨 起床 了。|Xiaoyu gets up.       words separated by spaces | English
     他 站{station} 在 ...|...            {meaning} or {pinyin|meaning} for one place only
 """
@@ -138,6 +139,8 @@ def read(path):
                 w,g=[x.strip() for x in v.split('=',1)]
                 g=tuple(x.strip() for x in g.split('|',1)) if '|' in g else g
                 b['names' if k=='NAME' else 'gloss'][w]=g
+        elif ln.startswith('FOCUS:'):
+            b.setdefault('focus',{})[len(b['chapters'])-1]=ln[6:].split()
         elif ln.startswith('#'):
             t,p,e=[x.strip() for x in ln[1:].split('|')];b['chapters'].append((t,p,e,[]))
         else:
@@ -145,19 +148,34 @@ def read(path):
             b['chapters'][-1][3].append(ln)
     assert 1<=b['level']<=6 and re.fullmatch(r'[a-z0-9-]+\.js',b['file']) and b['title'] and b['desc'],'LEVEL, FILE, TITLE or DESC is missing or wrong'
     return b
+def repetition(b,per):
+    """New words must come back again and again. Reports the words of this level."""
+    tot=defaultdict(int);first={}
+    for i,p in enumerate(per):
+        for w,c in p.items(): tot[w]+=c;first.setdefault(w,i)
+    new=[w for w in tot if w in b['allow'] or (w in E and E[w][0][0]==b['level'] and w not in b['names'])]
+    print(f"REPETITION: {len(new)} words of this level. First seen per chapter: "+' '.join(str(sum(1 for w in new if first[w]==i)) for i in range(len(per))))
+    print('  only once (use them again in later chapters): '+' '.join(w for w in new if tot[w]==1))
+    for i,ws in sorted(b.get('focus',{}).items()):
+        for w in ws:
+            here=per[i].get(w,0);nxt=per[i+1].get(w,0) if i+1<len(per) else None;bad=[]
+            if here<3: bad.append(f'{here}x in its chapter (needs 3)')
+            if nxt==0: bad.append('missing in the next chapter')
+            if i+3<len(per) and tot[w]<8: bad.append(f'{tot[w]}x in the book (needs 8)')
+            if bad: print(f'  FOCUS chapter {i+1} {w}: '+', '.join(bad))
 def main():
     global warn,auto,errs
     site=sys.argv[sys.argv.index('--site')+1] if '--site' in sys.argv else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     b=read(sys.argv[1]);warn=set();auto=OrderedDict();errs=[]
-    ob=dict(title=b['title'],description=b['desc'],chapters=[]);st=defaultdict(OrderedDict);total=words=0;flags=[]
+    ob=dict(title=b['title'],description=b['desc'],chapters=[]);st=defaultdict(OrderedDict);total=words=0;flags=[];per=[]
     for t,p,e,body in b['chapters']:
-        ss=[];n0=total
+        ss=[];n0=total;per.append(defaultdict(int))
         for ln in body:
             zh,en=re.match(r'(.*?)\|((?:(?!\}).)*)$',ln).groups() if '{' not in ln else ((ln[:ln.rindex('|')],ln[ln.rindex('|')+1:]))
             ws=[]
             for w,inl in toks(zh):
                 if re.fullmatch('[%s]+'%PUN,w): ws.append(dict(w=w,p='',e=''));continue
-                pp,g,s=resolve(w,inl,b);st[s][w]=st[s].get(w,0)+1;total+=len(w);words+=1
+                pp,g,s=resolve(w,inl,b);st[s][w]=st[s].get(w,0)+1;total+=len(w);words+=1;per[-1][w]+=1
                 ws.append(dict(w=w,p=pp,e=g.replace("'",'’')))
             plain=''.join(w['w'] for w in ws)
             if re.search(CONTENT,plain): flags.append(plain)
@@ -170,6 +188,7 @@ def main():
     for x in b['allow']:
         c=st['allowed'].get(x,0) if 'allowed' in st else 0
         if c<3: print(f'  NOTE new word {x} appears only {c} times (aim for 3 or more)')
+    repetition(b,per)
     if flags: print('CHECK CONTENT:',*flags,sep='\n  ')
     print('READ THESE automatic meanings and fix any that do not fit with WORD: or {..}\n  '+' | '.join(f'{w}={g}' for (_,w),g in auto.items()))
     for x in sorted(warn,key=str): print('  pinyin to check:',x)
