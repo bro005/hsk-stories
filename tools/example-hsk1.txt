@@ -1,0 +1,55 @@
+LEVEL: 1
+FILE: one-cat-three-homes.js
+TITLE: 一只猫，三个家 (One Cat, Three Homes)
+DESC: A small cat comes to Xiaoyu’s door every morning. But where does it go for lunch?
+NAME: 小雨 = Xiǎo yǔ | Xiaoyu (a name)
+NAME: 张 = Zhāng | Zhang (a surname)
+WORD: 叫 = to be called; to call out
+WORD: 只 = zhī | (measure word for animals)
+WORD: 猫 = cat
+WORD: 里 = in; inside
+WORD: 上 = on
+WORD: 在 = at; in
+WORD: 吃 = to eat
+WORD: 来 = to come
+WORD: 给 = to give
+WORD: 看看 = to take a look
+WORD: 早上 = morning
+WORD: 哪儿 = where
+WORD: 这儿 = here
+WORD: 书店 = bookshop
+
+# 第一章：早饭 | Dì yī zhāng: Zǎo fàn | Chapter 1: Breakfast
+早上 七 点{o’clock}，小雨 起床 了。|Xiaoyu gets up at seven in the morning.
+天气 很 冷，外边 在{(action in progress)} 下雨。|The weather is cold, and it is raining outside.
+他 听见 外边 有 猫 在{(action in progress)} 叫{to meow}。|He hears a cat meowing outside.
+那 是 一 只 很 小 的 猫。|It is a very small cat.
+“你 好！你 叫{to be called} 什么 名字？”小雨 问。|“Hello! What’s your name?” Xiaoyu asks.
+小 猫 不 说话，它 在{(action in progress)} 看 小雨 的 早饭。|The little cat says nothing. It is looking at Xiaoyu’s breakfast.
+小雨 给 它 吃 了 一点儿 鸡蛋，小 猫 非常 高兴。|Xiaoyu gives it a little egg, and the cat is very happy.
+“今天 是 星期一{Monday}，你 叫{to be called} 星期一{Monday}，好 吗？”小雨 说。|“Today is Monday, so your name is Monday, all right?” says Xiaoyu.
+八 点，小 猫 不 在{to be here} 了。它 去 哪儿 了？|At eight o’clock, the cat is gone. Where did it go?
+
+# 第二章：午饭 | Dì èr zhāng: Wǔ fàn | Chapter 2: Lunch
+中午 下课，小雨 去 书店 买 书。|After class at noon, Xiaoyu goes to the bookshop to buy a book.
+书店 里 有 一 只 猫，它 在{(action in progress)} 椅子 上 睡觉。|There is a cat in the bookshop, sleeping on a chair.
+“星期一{Monday}！你 怎么{how come} 在 这儿？”小雨 说。|“Monday! What are you doing here?” says Xiaoyu.
+书店 的 女士 说：“它 不 叫{to be called} 星期一{Monday}，它 叫{to be called} 米饭。”|The lady in the bookshop says, “It isn’t called Monday. It’s called Rice.”
+“它 是 您 的 猫 吗？”|“Is it your cat?”
+“是，它 是 我 的 猫。它 中午 来 我 这儿 吃 午饭，下午 在 这儿 睡觉。”|“Yes, it’s my cat. It comes to me for lunch at noon and sleeps here in the afternoon.”
+“它 早上 在 我 家 吃 早饭！”小雨 说。|“It eats breakfast at my home in the morning!” says Xiaoyu.
+女士 看看 小雨，小雨 看看 猫，猫 看看 桌子 上 的 牛奶。|The lady looks at Xiaoyu, Xiaoyu looks at the cat, and the cat looks at the milk on the table.
+
+# 第三章：晚饭 | Dì sān zhāng: Wǎn fàn | Chapter 3: Dinner
+晚上 六 点{o’clock}，小 猫 不 在{to be at} 小雨 家，也 不 在{to be at} 书店。|At six in the evening, the cat is not at Xiaoyu’s home, and it is not at the bookshop either.
+小雨 和{and} 女士 都 去 找 它。|Xiaoyu and the lady both go to look for it.
+“星期一{Monday}！”“米饭！”他们 叫{to call out}。|“Monday!” “Rice!” they call.
+张 医生 下班 回 家，听见 了 他们 说话。|Doctor Zhang is on his way home from work and hears them talking.
+“请问，你们 在{(action in progress)} 找 什么？”|“Excuse me, what are you looking for?”
+“我们 在{(action in progress)} 找 一 只 小 猫。”|“We are looking for a little cat.”
+“你们 来 我 家 看看 吧！”张 医生 说。|“Come and take a look at my home!” says Doctor Zhang.
+小 猫 在{(action in progress)} 张 医生 家 的 椅子 上 吃 晚饭！|The cat is on a chair in Doctor Zhang’s home, eating dinner!
+“它 叫{to be called} 先生{sir; mister}。”张 医生 说，“晚上 我 一 个 人 在{to be at} 家，它 来 和{with} 我 吃 晚饭。”|“Its name is Mister,” says Doctor Zhang. “I’m home alone in the evening, so it comes to have dinner with me.”
+早饭、午饭、晚饭，一 只 猫 有 三 个 家！|Breakfast, lunch, dinner: one cat has three homes!
+“星期一{Monday}，米饭，先生{sir; mister}，”小雨 问 小 猫，“你 喜欢 哪个 名字？”|“Monday, Rice, Mister,” Xiaoyu asks the cat, “which name do you like?”
+小 猫 不 说话。它 在{(action in progress)} 想{to think}：明天 早饭 吃 什么 呢？|The cat says nothing. It is thinking: what’s for breakfast tomorrow?

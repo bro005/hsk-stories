@@ -1,0 +1,321 @@
+LEVEL: 3
+FILE: the-old-map.js
+TITLE: 老地图 (The Old Map)
+DESC: Grandpa has vanished. His tea is still warm, his phone is in the fridge, and he has left behind a map with six red dots. (Chapters 1–4. More are coming.)
+NAME: 马力 = Mǎ Lì | Ma Li (a name)
+NAME: 小月 = Xiǎo yuè | Xiaoyue (a name)
+NAME: 王 = Wáng | Wang (a surname)
+NAME: 马 = Mǎ | Ma (a surname)
+NAME: 老丁 = Lǎo Dīng | Old Ding (a name)
+NAME: 西安 = Xī ān | Xi’an (a city)
+NAME: 兰州 = Lán zhōu | Lanzhou (a city)
+NAME: 喀什 = Kā shí | Kashgar (a city)
+NAME: 新疆 = Xīn jiāng | Xinjiang (a region)
+ALLOW: 帽子 戴 停
+WORD: 回家 = to go home
+WORD: 走进 = to walk into
+WORD: 慢慢 = slowly
+WORD: 长长 = long
+WORD: 四十 = forty
+WORD: 找到 = to find
+WORD: 小声 = in a low voice
+WORD: 三百 = three hundred
+WORD: 吃饭 = to have a meal
+WORD: 听到 = to hear
+WORD: 瓶 = píng | bottle of
+WORD: 五十 = fifty
+WORD: 两百 = two hundred
+WORD: 打 = to make (a call)
+WORD: 张 = (measure word for paper, photos)
+WORD: 开 = to drive
+WORD: 块 = lump; piece
+WORD: 头 = tóu | head
+WORD: 地方 = dì fang | place
+WORD: 病 = to be ill
+WORD: 请 = to ask for; to invite
+WORD: 特别 = especially; very
+WORD: 出 = out
+WORD: 进 = into; in
+WORD: 回 = back
+WORD: 走 = to walk; to leave
+WORD: 可能 = maybe
+WORD: 哪里 = where
+WORD: 那里 = there
+WORD: 书包 = bag; backpack
+WORD: 关 = to turn off
+WORD: 一边 = while (doing two things)
+WORD: 上面 = on it
+WORD: 只是 = only; just
+WORD: 用 = use
+WORD: 早 = early; long ago
+WORD: 岁 = years old
+WORD: 饭 = food; meal
+WORD: 间 = (measure word for rooms)
+WORD: 本 = (measure word for books)
+WORD: 位 = (polite measure word for people)
+WORD: 件 = (measure word for matters)
+WORD: 次 = time (occasion)
+WORD: 里面 = inside
+WORD: 安静 = quiet
+WORD: 着急 = worried; anxious
+WORD: 生 = shēng | to get (angry)
+WORD: 气 = qì | anger
+WORD: 下面 = under; below
+WORD: 面前 = in front
+WORD: 过年 = New Year
+WORD: 试 = to try on
+WORD: 对面 = duì miàn | opposite
+WORD: 好 = good; OK
+WORD: 起 = up
+WORD: 让 = to let; to make
+WORD: 又 = again
+WORD: 错 = wrong
+WORD: 号码 = number
+WORD: 一下 = once; all at once
+WORD: 早上 = morning
+WORD: 离 = (distance) from
+WORD: 就 = then; just
+WORD: 把 = (brings the object before the verb)
+WORD: 戴 = to wear (a hat, glasses)
+WORD: 停 = to stop
+WORD: 哥 = gē | (older) brother
+WORD: 声 = (counts sounds or calls)
+WORD: 样 = yàng | kind; sort
+WORD: 站 = to stand
+WORD: 点 = dot; o’clock
+WORD: 爷爷 = grandpa
+WORD: 奶奶 = grandma (polite, to an old woman)
+WORD: 想 = to want; to think
+WORD: 面 = noodles
+WORD: 老人 = elderly person
+WORD: 信 = letter
+WORD: 封 = (measure word for letters)
+WORD: 双 = pair of
+WORD: 街 = street
+WORD: 句 = (measure word for sentences)
+WORD: 话 = words; sentence
+WORD: 开车 = to drive
+WORD: 最近 = recently
+WORD: 才 = only then
+WORD: 地图 = map
+WORD: 像 = like; to be like
+WORD: 旧 = old; worn
+WORD: 屋子 = room; house
+WORD: 条 = (measure word for long things)
+WORD: 辆 = (measure word for vehicles)
+WORD: 大车 = dà chē | big truck
+WORD: 开门 = to open (for business)
+WORD: 经理 = manager
+WORD: 只有 = only; there is only
+WORD: 怕 = to be afraid of
+WORD: 还有 = there is also
+WORD: 起来 = up
+WORD: 时候 = time (when)
+WORD: 如果 = if
+WORD: 几乎 = almost
+WORD: 笑 = to smile; to laugh
+WORD: 身边 = by one’s side
+WORD: 家 = home; (measure word for shops)
+WORD: 遍 = (counts times, from start to end)
+WORD: 突然 = suddenly
+WORD: 接 = to answer (the phone)
+WORD: 事 = thing; matter
+WORD: 课本 = textbook
+WORD: 这些 = these
+WORD: 往 = towards
+WORD: 白 = white; pale
+
+# 第一章：热茶 | Dì yī zhāng: Rè chá | Chapter 1: Warm Tea
+爷爷 家 的 门 开{to be open} 着。|Grandpa’s front door was open.
+马力 站 在 门口，叫{to call out} 了 两 声：“爷爷？爷爷？”|Ma Li stood in the doorway and called twice, “Grandpa? Grandpa?”
+没有 人 回答。|Nobody answered.
+屋子 里 很 安静。桌子 上 放 着 一 杯 茶，茶 还{still} 是 热 的。|The house was quiet. On the table stood a cup of tea, and the tea was still warm.
+“他 刚刚 还{still} 在 这里。”妹妹 小月 说，“他 去 哪里 了？”|“He was here just a moment ago,” said his sister Xiaoyue. “Where did he go?”
+马力 今年 二十七{èr shí qī|twenty-seven} 岁，在 一 家 电脑 公司 上班。小月 二十{èr shí|twenty} 岁，还{still} 在 上{to attend} 大学。|Ma Li was twenty-seven and worked for a computer company. Xiaoyue was twenty and still at university.
+爸爸 妈妈 工作 忙，他们 两 个 从小 跟 爷爷 一起 生活。|Their parents were always busy with work, so the two of them had grown up living with Grandpa.
+每 个 星期五{Friday} 晚上 八 点，爷爷 都 会 给{to} 他们 打 一 个 电话。十 年 了，一 次 也 没有{not} 忘记 过。|Every Friday at eight in the evening, Grandpa phoned them. In ten years, he had never once forgotten.
+可是 昨天 晚上，电话 没有{not} 来。|But last night, the call didn’t come.
+马力 打 过去{over}，也 没有 人 接。所以 今天 一早{yì zǎo|early in the morning}，他们 就 坐 车 回来 了。|Ma Li called him, but nobody answered. So first thing this morning, they had come back.
+“你 再 给{to} 他 打 一 次。”小月 说。|“Call him one more time,” said Xiaoyue.
+马力 拿 出 手机，打 了 爷爷 的 号码。|Ma Li took out his phone and dialled Grandpa’s number.
+突然，屋子 里 有 了 声音。|Suddenly, there was a sound in the house.
+声音 是 从 冰箱 里 出来 的。|It was coming from inside the fridge.
+小月 打开 冰箱。爷爷 的 手机 就{right (there)} 放 在 鸡蛋 和{and} 牛奶 中间。|Xiaoyue opened the fridge. There was Grandpa’s phone, sitting between the eggs and the milk.
+“谁 会 把 手机 放 在 冰箱 里？”小月 差点儿{chà diǎnr|almost} 笑 了。|“Who puts a phone in the fridge?” Xiaoyue almost laughed.
+马力 没有{not} 笑。爷爷 已经 七十六{qī shí liù|seventy-six} 岁 了。|Ma Li did not laugh. Grandpa was already seventy-six.
+“他 是 不 是 病 了？他 会 不 会 忘 了 回家 的 路？”|“Is he ill? Could he have forgotten the way home?”
+“不 会。”小月 说，“爷爷 年轻 的 时候 开 大车，从 西安 开 到 新疆。开 了 三十 年，他 没有{not} 走 错 过 一 条 路。”|“No,” said Xiaoyue. “When Grandpa was young he drove a truck from Xi’an to Xinjiang. In thirty years, he never took a wrong road.”
+这 时，邻居 王 阿姨 来 了。“你们 找 爷爷 吗？他 早上 拿 着 一 个 包 走 了。”|Just then their neighbour, Auntie Wang, came in. “Are you looking for your grandpa? He left this morning with a bag.”
+“他 说 去 哪里 了 吗？”|“Did he say where he was going?”
+“我 问 了，他 只是 笑。”王 阿姨 想 了 想，“对 了，他 穿 了 一 双 新 鞋。”|“I asked, but he only smiled.” Auntie Wang thought for a moment. “Oh yes, he was wearing new shoes.”
+新 鞋？爷爷 最 不 喜欢 买 新 东西。一 双 鞋，他 能 穿 十 年。|New shoes? Grandpa hated buying new things. He could wear one pair of shoes for ten years.
+马力 走进 爷爷 的 房间。床 上 很 干净，中间 放 着 一 个 旧 箱子。|Ma Li went into Grandpa’s room. The bed was neatly made, and in the middle of it lay an old case.
+箱子 上 有 一 张 纸：“给{for} 马力 和{and} 小月。”|On the case was a piece of paper: “For Ma Li and Xiaoyue.”
+“他 知道 我们 会 来。”小月 的 声音 变 小 了。|“He knew we would come.” Xiaoyue’s voice had grown quiet.
+小时候，爷爷 常常 跟 他们 玩 一 个 游戏。他 把 礼物 放 在 家 里，然后 在 纸 上 写 几 个 字，让 他们 自己 找。|When they were small, Grandpa often played a game with them. He would hide a present in the house, write a few words on a piece of paper, and let them find it themselves.
+有 一 次，他们 找 了 两 天。最后，礼物 就{right (there)} 在 马力 自己 的 鞋 里。|Once, they searched for two days. In the end, the present was in Ma Li’s own shoe.
+“他 是 不 是 又 在 跟 我们 玩 游戏？”小月 问。|“Is he playing the game with us again?” asked Xiaoyue.
+马力 没有{not} 回答。如果 这 是 游戏，为什么 他 的 心里 这么 不 舒服？|Ma Li did not answer. If this was a game, why did he feel so uneasy?
+马力 慢慢 打开 箱子。里面 只有 一 样 东西：一 张 很 旧 的 地图。|Slowly, Ma Li opened the case. There was only one thing inside: a very old map.
+地图 已经 变 黄 了。上面 有 六 个 红 点，从 东 到 西，像 一 条 长长 的 路。|The map had turned yellow. On it were six red dots running from east to west, like one long road.
+第一 个 红 点 在 西安，最后 一 个 在 喀什。每 个 红 点 旁边 都 有 一 个 字。西安 旁边 的 字 是“书”。|The first dot was at Xi’an, and the last was at Kashgar. Beside each dot was one word. The word next to Xi’an was “book”.
+“你 看 后面！”小月 说。|“Look at the back!” said Xiaoyue.
+地图 后面 有 爷爷 写 的 字：|On the back, in Grandpa’s handwriting, were the words:
+“从 西安 开始。十月{shí yuè|October} 二十{èr shí|twenty} 号 以前，走 到 最后 一 个 红 点。”|“Start in Xi’an. Reach the last red dot before the twentieth of October.”
+“别 迟到。有 人 已经 等 了 四十 年。”|“Don’t be late. Someone has already waited forty years.”
+两 个 人 你 看 我，我 看 你，都 没有{not} 说话。|The two of them looked at each other. Neither said a word.
+马力 马上 给{to} 爸爸 打电话，把 事情 都 告诉 了 他。|Ma Li phoned his father at once and told him everything.
+爸爸 听 完，过{guò|to pass} 了 一会儿 才 说：“啊{à|oh}……他 可能 去 旅游 了 吧。你们 别 着急。”|His father listened, and it was a moment before he spoke. “Oh… maybe he’s gone travelling. Don’t worry.”
+“别 着急？爷爷 不见 了！”|“Don’t worry? Grandpa is missing!”
+“我 正在 开会，晚上 再{then; later} 说。”爸爸 很 快 结束 了 电话。|“I’m in a meeting. We’ll talk tonight.” His father quickly ended the call.
+“奇怪，”小月 说，“他 一点儿 也 不 担心。”|“That’s strange,” said Xiaoyue. “He isn’t worried at all.”
+“我 也 奇怪。可是 我 星期一{Monday} 要 上班。”马力 说，“我们 不 能 因为 一 张 旧 地图，就 往 西 走 几千{jǐ qiān|several thousand} 公里{kilometre}。”|“I think so too. But I have work on Monday,” said Ma Li. “We can’t go thousands of kilometres west because of one old map.”
+他 的 话 还{still; yet} 没 说 完，两 个 人 的 手机 都 动 了 一下。|He had not finished speaking when both their phones buzzed.
+两 个 手机 上，是 一样 的 话：|On both screens was the same message:
+“您 的 火车票{train ticket} 已经 买 好{(shows it is done)} 了。明天 上午 九 点，去 西安。”|“Your train ticket has been booked. Tomorrow, nine a.m., to Xi’an.”
+马力 看 着 手机，手 有点儿 冷。|Ma Li stared at his phone, and his hands felt a little cold.
+票 不 是 他 买 的，也 不 是 小月 买 的。|He had not bought the tickets. Neither had Xiaoyue.
+可是 票 上，有 他们 两 个 人 的 名字。|But there on the tickets were both their names.
+
+# 第二章：迟到的客人 | Dì èr zhāng: Chí dào de kè rén | Chapter 2: The Late Guests
+马力 跟 经理 请 了 三 天 假{(time) off}。|Ma Li asked his manager for three days off.
+“我们 只 去 西安。”他 对{to} 小月 说，“找到 爷爷，就 回家。”|“We’re only going to Xi’an,” he told Xiaoyue. “We find Grandpa, and we go home.”
+小月 说“好”，可是 她 带 了 一 个 最 大 的 箱子。|Xiaoyue said “fine”, but she had packed her very biggest suitcase.
+下午，他们 到 了 西安。地图 上 的 第一 个 红 点，在 老 城 的 南门{nán mén|South Gate} 旁边。|They reached Xi’an that afternoon. The first red dot on the map was beside the South Gate of the old city.
+可是 南门{nán mén|South Gate} 附近 有 几百{jǐ bǎi|several hundred} 家 店。|But there were hundreds of shops near the South Gate.
+“‘书’是 什么 意思？”马力 问，“书店？图书馆？还是{or} 一 个 人 的 名字？”|“What does ‘book’ mean?” asked Ma Li. “A bookshop? A library? Or somebody’s name?”
+他们 问 了 一 家 又 一 家，走 了 三 个 小时。|They asked in one shop after another. They walked for three hours.
+第一 家 是 卖 鞋 的。第二 家 是 卖 药 的。第三 家 的 阿姨 没 听 他们 说话，只 让 小月 试 了 四 条 裙子。|The first shop sold shoes. The second sold medicine. In the third, the lady didn’t listen to a word they said. She just made Xiaoyue try on four skirts.
+马力 的 腿 很 疼。他 坐 在 路边 说：“我 早 就 说 过，这 张 地图 没有 用。”|Ma Li’s legs hurt. He sat down at the roadside and said, “I told you from the start. This map is useless.”
+小月 没有{not} 听。她 正在 看 对面{duì miàn|the other side} 的 一 条 小 街。|Xiaoyue wasn’t listening. She was looking at a little street on the other side.
+街 的 最 里面 有 一 间 小 屋子。门 上 没有 名字，门口 放 着 一 把{(measure word for chairs)} 椅子，椅子 上 放 着 一 本 书。|At the far end was a small house. There was no name on the door. Outside it stood a chair, and on the chair lay a book.
+“哥，你 看 那 把{(measure word for chairs)} 椅子。”|“Ma Li, look at that chair.”
+“椅子 怎么 了？”|“What about it?”
+“爷爷 家 也 有 一 把{(measure word for chairs)}，跟 它 一样！”|“Grandpa has one at home, just the same!”
+他们 走 进去。里面 到处 都 是 旧 书，桌子 上、椅子 上、楼梯 上，都 是 书。|They went in. There were old books everywhere: on the tables, on the chairs, on the stairs.
+书 的 中间 坐 着 一 位 老人。她 的 头发 都 白 了，可是 眼睛 很 年轻。|In the middle of the books sat an old woman. Her hair was all white, but her eyes were young.
+她 没有{not} 问 他们 买 什么。她 先 看 了 看 手表。|She did not ask what they wanted to buy. First, she looked at her watch.
+“你们 迟到 了。”她 说。|“You’re late,” she said.
+“您 认识 我们？”马力 问。|“Do you know us?” asked Ma Li.
+“不 认识。可是 我 认识 那 张 地图。”|“No. But I know that map.”
+老人 站 起来，从 一 本 大 词典 里 拿 出 一 封 信。|The old woman stood up and took a letter out of a big dictionary.
+“你们 的 爷爷 去年 秋天 来 过。他 说，会 有 两 个 年轻 人 带 着 地图 来 找 我。我 等 了 你们 一 年。”|“Your grandfather came last autumn. He said two young people would come to me with a map. I have been waiting for you for a year.”
+去年 秋天！爷爷 一 年 以前 就 开始 准备 了？|Last autumn! Had Grandpa started planning this a year ago?
+小月 打开 信。信 很 短：|Xiaoyue opened the letter. It was short:
+“马力，小月：不要 找 我，去 找 路。每 到 一 个 红 点，都 要 问 那里 的 人 一 个 问题：”|“Ma Li, Xiaoyue: don’t look for me. Look for the road. At every red dot, you must ask the person there one question:”
+“四十 年 前 的 冬天，你 在 哪里？”|“Where were you in the winter, forty years ago?”
+小月 看 着 老人，小声 地 问：“奶奶，四十 年 前 的 冬天，您 在 哪里？”|Xiaoyue looked at the old woman and asked softly, “Grandma, where were you in the winter, forty years ago?”
+老人 很 久 没有{not} 说话。|The old woman was silent for a long time.
+“四十 年 前，我 就{right (here)} 在 这 条 街 上 卖 书。那 年 冬天 特别 冷，没有 人 买 书，我 快要 没有 饭 吃 了。”|“Forty years ago I was selling books, right here on this street. That winter was bitterly cold. Nobody was buying books, and I would soon have nothing to eat.”
+“一 天 晚上，一 个 开 大车 的 年轻 人 走 进来。他 问：‘这些 旧 课本，你 一共 有 多少？’”|“One night, a young truck driver walked in. He asked, ‘These old textbooks, how many have you got altogether?’”
+“我 说，三百 本。他 说：‘我 都 要。’”|“I said, three hundred. He said, ‘I want them all.’”
+“我 问 他：‘你 是 司机，要 三百 本 课本 做 什么？’”|“I asked him, ‘You’re a driver. What do you want with three hundred textbooks?’”
+“他 只 说 了 一 句 话：‘有 一 个 地方，那里 的 孩子 没有 书。’”|“He said only one thing: ‘There is a place where the children have no books.’”
+“第二 年 冬天，他 又 来 了。第三 年，他 还{still} 来。他 一共 来 了 二十六{èr shí liù|twenty-six} 年。”|“The next winter he came again. The third year, too. Altogether he came for twenty-six years.”
+老人 笑 了，可是 眼睛 红 了。“如果 没有 他，就 没有 这 家 书店。”|The old woman smiled, but her eyes were red. “Without him, this bookshop would not be here.”
+马力 不 知道 说 什么。这些 事，爷爷 一 次 也 没有{not} 讲 过。|Ma Li didn’t know what to say. Grandpa had never once spoken of any of this.
+“那 个 地方 在 哪里？”他 问。|“Where is that place?” he asked.
+“他 没有{not} 告诉 我。可是，你们 要 小心。”老人 的 声音 突然 变 小 了，“三 天 前，还有 一 个 人 来 找 过 他。”|“He never told me. But you must be careful.” The old woman’s voice suddenly dropped. “Three days ago, someone else came looking for him.”
+“什么 人？”|“Who?”
+“一 个 男人，四十 多 岁，个子 很 高，戴 着 黑 帽子。他 只 问 了 一 句 话：‘地图 来 了 没有？’”|“A man, in his forties, very tall, wearing a black hat. He asked only one thing: ‘Has the map come yet?’”
+说 完，老人 把 那 本 旧 课本 放 到 小月 手 里。|Then the old woman put the old textbook into Xiaoyue’s hands.
+“第一 年，他 买 了 三百 本，可是 只 拿 走 了 二百九十九{èr bǎi jiǔ shí jiǔ|two hundred and ninety-nine} 本。这 本 书 在 我 这里 等 了 四十 年。你们 把 它 带 给{to} 那些 孩子 吧。”|“That first year he bought three hundred, but he only took two hundred and ninety-nine. This one has been waiting here for forty years. Take it to those children.”
+小月 往 外面 看 了 看，脸 突然 白 了。|Xiaoyue glanced outside, and her face suddenly went pale.
+街 对面{duì miàn|the other side} 站 着 一 个 很 高 的 男人。他 戴 着 黑 帽子，正 看 着 她 的 书包。|Across the street stood a very tall man. He wore a black hat, and he was looking straight at her bag.
+地图 就{right (there)} 在 那 个 书包 里。|The map was in that bag.
+
+# 第三章：不能睡觉的晚上 | Dì sān zhāng: Bù néng shuì jiào de wǎn shang | Chapter 3: The Night They Couldn’t Sleep
+马力 跑 出去 的 时候，那 个 男人 已经 不见 了。|By the time Ma Li ran out, the man was gone.
+“我们 现在 就 回家。”马力 说，“这 不 是 旅游，这 不 安全。”|“We’re going home right now,” said Ma Li. “This isn’t a holiday. It isn’t safe.”
+“可是 爷爷 一 个 人 在 外面。”小月 说，“如果 那 个 人 也 在 找 他 呢？”|“But Grandpa is out there alone,” said Xiaoyue. “What if that man is looking for him too?”
+马力 没有{not} 回答。这 也 是 他 最 怕 的 事。|Ma Li did not answer. That was the thing he feared most, too.
+晚上 十 点，他们 坐 上{(get) on} 了 去 兰州 的 火车。地图 上，兰州 旁边 的 字 是“面”。|At ten that night, they were on the train to Lanzhou. On the map, the word beside Lanzhou was “noodles”.
+外面 很 黑，什么 都 看 不 见，只 能 看见 自己 的 脸。|It was dark outside. They could see nothing but their own faces in the glass.
+马力 收到 了 经理 的 邮件：“星期四{Thursday}，你 必须 来 上班。”|An email came from Ma Li’s manager: “You must be at work on Thursday.”
+他 看 了 两 遍，把 手机 放 回 了 包 里。|He read it twice, then put the phone back in his bag.
+“哥，你 上 次 跟 爷爷 吃饭 是 什么 时候？”小月 突然 问。|“When did you last have a meal with Grandpa?” Xiaoyue asked suddenly.
+“过年 的 时候。”|“At New Year.”
+“现在 是 十月{shí yuè|October}。”|“It’s October now.”
+马力 没有{not} 说话。爷爷 每 个 星期 都 问：“你 什么 时候 回来？”他 每 次 都 说：“最近 太 忙 了。”|Ma Li said nothing. Every week Grandpa asked, “When are you coming home?” And every time he said, “I’m too busy these days.”
+“他 生 我 的 气 了 吗？”马力 小声 地 问。|“Was he angry with me?” Ma Li asked quietly.
+“没有。”小月 看 着 外面，“放假 的 时候，我 常常 看见，他 给{to} 你 打 完 电话，就 去 门口 坐 一会儿。”|“No.” Xiaoyue looked out into the dark. “In the holidays I often saw him. After he phoned you, he would go and sit by the front door for a while.”
+“他 在 那里 看 什么？”|“What was he looking at?”
+“看 路。”|“The road.”
+很 长 时间，两 个 人 都 没有{not} 再{any more} 说话。|For a long time, neither of them spoke.
+“你 知道 他 开车 的 时候 最 怕 什么 吗？”小月 问。|“Do you know what he was most afraid of when he was driving?” Xiaoyue asked.
+“他 什么 都 不 怕。”|“He isn’t afraid of anything.”
+“他 怕 睡觉。路 太 长，也 太 安静。一{as soon as} 睡，就 可能 见 不 到 明天 了。所以 他 一边 开车，一边 给{to} 自己 讲 故事。”|“He was afraid of falling asleep. The road was too long and too quiet. If you slept, you might never see tomorrow. So as he drove, he told himself stories.”
+马力 第一 次 听到 这 件 事。他 突然 觉得，自己 一点儿 也 不 了解 爷爷。|It was the first Ma Li had heard of it. It suddenly struck him that he did not know his grandfather at all.
+这 时，有 人 从 他们 旁边 走 过去。很 高，黑 帽子。|Just then, someone walked past them. Tall. A black hat.
+小月 马上 把 书包 拿 到 自己 身边。|Xiaoyue pulled her bag close to her side.
+那 个 男人 走 到 最 里面，坐 下来，开始 看{to read} 报纸。|The man went to the far end, sat down and began to read a newspaper.
+“我 去 问 他。”小月 站 了 起来。|“I’m going to ask him.” Xiaoyue stood up.
+“你 别……”马力 的 话 还{still; yet} 没 说 完，她 已经 走 过去 了。|“Don’t…” Before Ma Li could finish, she was already walking over.
+“先生，您 也 去 兰州？”|“Are you going to Lanzhou too, sir?”
+男人 放 下 报纸。他 的 眼睛 不 像 坏 人 的 眼睛，可是 他 也 没有{not} 笑。|The man lowered his newspaper. His eyes were not the eyes of a bad man, but he did not smile either.
+“晚上 睡觉 的 时候，”他 慢慢 地 说，“看{kān|to watch over} 好{(carefully; well)} 你们 的 东西。”|“When you sleep tonight,” he said slowly, “keep an eye on your things.”
+说 完，他 又 拿 起 了 报纸。|Then he picked up his newspaper again.
+“他 是 想 帮 我们，还是{or} 想 让 我们 害怕？”小月 回来 以后 问。|“Is he trying to help us, or to scare us?” asked Xiaoyue when she came back.
+“我 不 知道。今天 晚上，我 不 睡。”|“I don’t know. But tonight I’m not sleeping.”
+马力 把 地图 放 进 书包，把 书包 放 在 自己 的 头 下面。|Ma Li put the map in the bag, and the bag under his own head.
+十一 点，灯 关 了。|At eleven, the lights went out.
+十二 点，他 喝 了 一 瓶 咖啡。一 点，他 洗 了 两 次 脸。|At twelve, he drank a bottle of coffee. At one, he washed his face twice.
+他 往 最 里面 看 了 看。那 个 男人 也 没有{not} 睡。黑 帽子 下面，一 双 眼睛 正 看 着 他。|He glanced towards the far end. The man was not asleep either. Under the black hat, a pair of eyes was watching him.
+两 点，他 开始 小声 地 给{to} 自己 讲 故事，像 爷爷 一样。|At two, he began quietly telling himself stories, just like Grandpa.
+三 点，他 睡着{shuì zháo|to fall asleep} 了。|At three, he fell asleep.
+“哥！快 起来！”|“Ma Li! Get up, quick!”
+马力 一下 坐 了 起来。天 已经 快 亮{liàng|light; bright} 了。|Ma Li sat bolt upright. It was almost light outside.
+钱 还{still} 在。电脑 还{still} 在。手机 也 在。|The money was still there. The laptop was still there. So were the phones.
+只有 地图 不见 了。|Only the map was gone.
+那 个 戴 黑 帽子 的 男人 也 不见 了。|So was the man in the black hat.
+马力 从 火车 的 最 前面 跑 到 最 后面，没有{not} 找到 他。|Ma Li ran from the very front of the train to the very back. He could not find him.
+“旁边 的 阿姨 说，从 三 点 到 现在，火车 一 次 也 没 停 过。”小月 说，“那 他 能 去 哪里？”|“The lady next to us says the train hasn’t stopped once since three o’clock,” said Xiaoyue. “So where could he have gone?”
+放 地图 的 地方，现在 放 着 一 张 白 纸。纸 上 只有 一 句 话：|Where the map had been, there was now a white sheet of paper. On it was a single sentence:
+“没有 地图，路 才 开始。”|“Only without a map does the road begin.”
+
+# 第四章：四点半 | Dì sì zhāng: Sì diǎn bàn | Chapter 4: Half Past Four
+早上 七 点，火车 到 了 兰州。外面 很 冷，马力 的 心里 更 冷。|At seven in the morning, the train reached Lanzhou. It was cold outside, and colder still in Ma Li’s heart.
+“地图 没有 了。”他 说，“我们 回家 吧。”|“The map’s gone,” he said. “Let’s go home.”
+小月 看 着 他，突然 笑 了。|Xiaoyue looked at him, and suddenly laughed.
+“你 还{still} 笑？”|“You think this is funny?”
+“哥，你 真 的 以为 我 没 拍照？”她 拿 出 手机，“我 吃 一 个 包子 都{even} 要 拍照。这么 重要 的 地图，我 会 不 拍{pāi|to take (a photo)} 吗？”|“Did you really think I hadn’t taken a picture?” She took out her phone. “I photograph every bun I eat. Would I miss a map as important as this?”
+她 的 手机 里，一共 有 四十六{sì shí liù|forty-six} 张 地图 的 照片。|On her phone there were forty-six photos of the map.
+马力 想 生气，可是 他 也 笑 了。这 是 他 两 天 里 第一 次 笑。|Ma Li wanted to be angry, but he laughed too. It was the first time he had laughed in two days.
+小月 把 照片 变 大。“你 看，‘面’的 下面 还有 几 个 很 小 的 字：四 点 半。”|Xiaoyue made the photo bigger. “Look, under ‘noodles’ there are some tiny words: half past four.”
+“面，四 点 半。”马力 想 了 想，“下午 四 点 半 去 吃 面？”|“Noodles, half past four.” Ma Li thought. “Go and eat noodles at half past four in the afternoon?”
+他们 上 了 一 辆 出租车。司机 听 完 就 笑 了。|They got into a taxi. The driver heard them out and laughed.
+“不 是 下午，是 早上！兰州 有 一千{yì qiān|one thousand} 多 家 面馆{miàn guǎn|noodle shop}，可是 早上 四 点 半 就{as early as} 开门 的，我 只 知道 一 家。开 大车 的 人 都 去 那里。”|“Not afternoon. Morning! There are over a thousand noodle shops in Lanzhou, but I only know one that opens at half past four in the morning. All the truck drivers go there.”
+面馆{miàn guǎn|noodle shop} 很 小，在 一 条 旧 马路 旁边。门口 停 着 十几{shí jǐ|a dozen or so} 辆 大车。|The noodle shop was tiny, beside an old road. A dozen trucks were parked outside.
+一 个 五十 多 岁 的 男人 正在 做 面。他 的 手 很 快，一 块 面{dough} 在 他 手 里 变成 了 几百{jǐ bǎi|several hundred} 条。|A man in his fifties was making noodles. His hands were quick: in them, one lump of dough became hundreds of strands.
+“两 碗 牛肉{beef} 面？大 碗 还是{or} 小 碗？”他 问。|“Two bowls of beef noodles? Large or small?” he asked.
+小月 没有{not} 回答。她 问：“四十 年 前 的 冬天，您 在 哪里？”|Xiaoyue did not answer. She asked, “Where were you in the winter, forty years ago?”
+男人 的 手 停 了。|The man’s hands stopped.
+店 里 突然 很 安静，司机 们{men|(makes people plural)} 都 看 着 他们。|The shop went suddenly quiet. All the drivers were looking at them.
+“你们 姓 马？”男人 问。|“Is your name Ma?” the man asked.
+“对{right; yes}。”|“Yes.”
+他 洗 了 手，请 他们 坐 下。大家 都 叫{to call (by a name)} 他 老丁。|He washed his hands and asked them to sit down. Everyone called him Old Ding.
+“四十 年 前 的 冬天，”老丁 说，“我 十二 岁，站 在 大 雪 里。”|“In the winter, forty years ago,” said Old Ding, “I was twelve years old, and I was standing in the snow.”
+“那 天 晚上，我 妈妈 突然 病 了，站 不 起来。家 里 只有 我 和{and} 她。最近{nearest} 的 医院 在 兰州，离 我们 家 有 两百 公里{kilometre}。”|“That night, my mother suddenly fell ill. She couldn’t stand up. There were only the two of us at home. The nearest hospital was in Lanzhou, two hundred kilometres away.”
+“我 跑 到 马路 上 找 车。一 辆，两 辆，三 辆……没有 人 停。”|“I ran out to the road to find a car. One, two, three… Nobody stopped.”
+“第七{dì qī|seventh} 辆 车 停 了。”|“The seventh one stopped.”
+“开车 的 就是{was exactly} 你们 爷爷。他 没有{not} 问 我 有 没有{not} 钱。他 只 问：‘你 妈妈 在 哪里？’”|“The driver was your grandfather. He didn’t ask if I had money. He only asked, ‘Where is your mother?’”
+“他 把 自己 的 大衣 给{to give} 我 妈妈 穿。大车 后面 都 是 课本。他 说，有 很 多 孩子 在 等 他。”|“He put his own coat on my mother. The back of the truck was full of textbooks. He said there were a lot of children waiting for him.”
+“可是，他 先 去 了 医院。”|“But he went to the hospital first.”
+“他 开 了 一 个 晚上。我 怕 得 一直 哭，他 就 一直 给{to} 我 讲 故事。到 医院 的 时候，是 早上 四 点 半。”|“He drove all night. I was so scared that I cried the whole way, so the whole way he told me stories. When we got to the hospital, it was half past four in the morning.”
+“医生 说，再 晚 一 个 小时，就 没有 办法 了。”|“The doctor said that one hour later, there would have been nothing they could do.”
+小月 小声 地 问：“那 您 妈妈……”|Xiaoyue asked quietly, “And your mother…”
+“她 今年 八十一{bā shí yī|eighty-one} 岁。”老丁 笑 了，“昨天 还{still; even} 说，我 做 的 面 不 好吃。”|“She’s eighty-one this year.” Old Ding laughed. “Only yesterday she told me my noodles are no good.”
+店 里 的 人 都 笑 了。马力 也 笑，可是 他 的 眼睛 有点儿 热。|Everyone in the shop laughed. Ma Li laughed too, but his eyes were stinging.
+“那 天 早上，我 和{and} 你们 爷爷 都 很 饿。可是 时间 太 早，没有 一 家 饭馆 开门。”|“That morning, your grandfather and I were both starving. But it was too early. Not one restaurant was open.”
+“所以，我 的 店 每 天 四 点 半 开门。三十 年 了，一 天 也 没有{not} 晚 过。晚上 开车 的 人，应该 有 一 碗 热 面 吃。”|“So my shop opens every day at half past four. Thirty years, and never a day late. People who drive through the night should have a hot bowl of noodles.”
+吃 完 面，老丁 拿 出 一 个 旧 本子。本子 里 有 半 张 照片。|When they had eaten, Old Ding brought out an old notebook. Inside was half a photograph.
+照片 上，年轻 的 爷爷 站 在 一 辆 大车 前面，笑 得 很 开心。|In it, a young Grandpa stood in front of a truck with a big, happy smile.
+他 旁边 还有 一 个 人。可是 照片 只有 一半，只 能 看见 那 个 人 的 一 只{zhī|(measure word for hands)} 手。|There was someone next to him. But it was only half a photo, and all they could see of the other person was one hand.
+“他 是 谁？”马力 问。|“Who is he?” asked Ma Li.
+“我 不 知道。”老丁 说，“你们 爷爷 只 告诉 我，这 个 人，他 找 了 四十 年。”|“I don’t know,” said Old Ding. “All your grandfather told me is that he has been looking for this person for forty years.”
+照片 后面 有 三 个 字：“对不起。”|On the back of the photo were the words: “I’m sorry.”
+爷爷 对不起{to have wronged} 谁？四十 年 前，发生 了 什么？|Whom had Grandpa wronged? What on earth had happened forty years ago?
+马力 正 想 问，他 的 电话 来 了。是 爸爸。|Ma Li was about to ask when his phone rang. It was his father.
+“马力，兰州 冷 不 冷？你们 多 穿 点儿 衣服。”|“Ma Li, is it cold in Lanzhou? Put on some warm clothes, both of you.”
+“还{fairly} 好，不 太 冷……”马力 说 了 一半，突然 不 说 了。|“It’s all right, not too cold…” Ma Li stopped halfway.
+他 没有{not} 告诉 过 爸爸，他们 在 兰州。|He had never told his father that they were in Lanzhou.
