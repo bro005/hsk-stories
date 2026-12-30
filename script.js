@@ -46,8 +46,7 @@ async function openStory(level, file, chapterIndex = null) {
     try {
         const book = await fetchStory(level, file);
         if (request !== openRequest) return;
-        const chapter = chapterIndex === null ? null : book.chapters[chapterIndex];
-        if (chapter) renderChapterContent(book, chapter, file, chapterIndex);
+        if (chapterIndex !== null && book.chapters[chapterIndex]) renderBook(book, file, chapterIndex);
         else renderChaptersList(book, file);
     } catch (error) {
         console.error(error);
@@ -210,64 +209,126 @@ function renderChaptersList(book, file) {
         item.className = "chapter-item";
         item.innerHTML = `<h3>${chapter.title}</h3>`;
         item.dataset.action = "open-chapter";
-        item._chapterData = chapter; item._bookData = book; item._file = file; item._chapterIndex = index;
+        item._bookData = book; item._file = file; item._chapterIndex = index;
         contentEl.appendChild(item);
     });
 }
 
-function renderChapterContent(book, chapter, file, chapterIndex) {
-    hideTooltip();
-    contentEl.innerHTML = "";
-    contentEl.classList.remove("grid-mode");
+// BOOK PAGE: the whole book on one page, chapter after chapter
+let bookPage = null;   // the open book: { file, book, sections, current }
 
-    saveProgress(currentLevel, file, chapterIndex, chapter.title);
+// "第一章：热茶 (Chapter 1: Warm Tea)" -> number "第一章", name "热茶", english "Chapter 1: Warm Tea"
+function splitChapterTitle(chapter) {
+    const match = chapter.title.match(/^(.*?)\s*[(（]([^()（）]*)[)）]\s*$/);
+    const chinese = match ? match[1] : chapter.title;
+    const parts = chinese.match(/^(第[^：:\s]{1,4}章)[：:\s]+(.+)$/);
+    return {
+        number: parts ? parts[1] : "",
+        name: parts ? parts[2] : chinese,
+        english: chapter.translation || (match ? match[2] : "")
+    };
+}
 
-    const backBtn = document.createElement("button");
-    backBtn.className = "btn-back"; backBtn.textContent = "← Chapters List"; backBtn.dataset.action = "back-to-chapters";
-    backBtn._bookData = book; backBtn._file = file;
-    contentEl.appendChild(backBtn);
-
-    const title = document.createElement("h2");
-    title.style.marginBottom = "5px"; title.style.color = "#4f46e5"; title.textContent = chapter.title;
-    contentEl.appendChild(title);
-
-    if (chapter.pinyin || chapter.translation) {
-        const sub = document.createElement("p");
-        sub.style.color = "#64748b"; sub.style.marginBottom = "30px";
-        sub.textContent = `${chapter.pinyin || ''} — ${chapter.translation || ''}`;
-        contentEl.appendChild(sub);
+function makeWord(w) {
+    const container = document.createElement("span");
+    container.className = "word-container";
+    const charSpan = document.createElement("span");
+    charSpan.className = "word"; charSpan.textContent = w.w;
+    container.appendChild(charSpan);
+    if (w.p && w.e) {
+        charSpan.dataset.pinyin = w.p; charSpan.dataset.meaning = w.e;
+        const pinyinSpan = document.createElement("span");
+        pinyinSpan.className = "pinyin-text"; pinyinSpan.textContent = w.p;
+        container.appendChild(pinyinSpan);
     }
+    return container;
+}
 
-    chapter.sentences.forEach(s => {
-        const block = document.createElement("div");
-        block.className = "sentence-block";
-        const line = document.createElement("div");
-        line.className = "sentence-line";
-        
-        s.words.forEach(w => {
-            const container = document.createElement("span");
-            container.className = "word-container";
-            const charSpan = document.createElement("span");
-            charSpan.className = "word"; charSpan.textContent = w.w;
-            if (w.p && w.e) { charSpan.dataset.pinyin = w.p; charSpan.dataset.meaning = w.e; }
-            container.appendChild(charSpan);
-            if (w.p && w.e) {
-                const pinyinSpan = document.createElement("span");
-                pinyinSpan.className = "pinyin-text"; pinyinSpan.textContent = w.p;
-                container.appendChild(pinyinSpan);
-            }
-            line.appendChild(container);
-        });
+function makeParagraph(sentence) {
+    const block = document.createElement("div");
+    block.className = "sentence-block";
+    const line = document.createElement("div");
+    line.className = "sentence-line";
 
-        block.appendChild(line);
-        const translation = document.createElement("span");
-        translation.className = "sentence-translation"; translation.textContent = s.en;
-        block.appendChild(translation);
-        contentEl.appendChild(block);
+    // Keep punctuation on the same line as the word it belongs to
+    let group = null, waitingForWord = false;
+    sentence.words.forEach(w => {
+        const opening = /^[“‘「『《（(【]+$/.test(w.w);
+        const closing = !opening && !w.p && /^[^\p{L}\p{N}]+$/u.test(w.w);
+        if (!group || (!closing && !waitingForWord)) {
+            group = document.createElement("span");
+            group.className = "word-group";
+            line.appendChild(group);
+        }
+        group.appendChild(makeWord(w));
+        waitingForWord = opening;
     });
 
-    if (typeof prepareStoryAudio === 'function') prepareStoryAudio();
+    block.appendChild(line);
+    const translation = document.createElement("span");
+    translation.className = "sentence-translation"; translation.textContent = sentence.en;
+    block.appendChild(translation);
+    return block;
 }
+
+function backToChaptersButton(book, file) {
+    const btn = document.createElement("button");
+    btn.className = "btn-back"; btn.textContent = "← Chapters List"; btn.dataset.action = "back-to-chapters";
+    btn._bookData = book; btn._file = file;
+    return btn;
+}
+
+function renderBook(book, file, chapterIndex) {
+    hideTooltip();
+    stopFullStory();
+    contentEl.innerHTML = "";
+    contentEl.classList.remove("grid-mode");
+    contentEl.appendChild(backToChaptersButton(book, file));
+
+    const sections = book.chapters.map(chapter => {
+        const section = document.createElement("section");
+        section.className = "book-chapter";
+        const { number, name, english } = splitChapterTitle(chapter);
+        const addLine = (tag, className, text) => {
+            if (!text) return;
+            const el = document.createElement(tag);
+            el.className = className; el.textContent = text;
+            section.appendChild(el);
+        };
+        addLine("div", "chapter-number", number);
+        addLine("h2", "chapter-name", name);
+        addLine("p", "chapter-sub", [chapter.pinyin, english].filter(Boolean).join(" — "));
+        chapter.sentences.forEach(s => section.appendChild(makeParagraph(s)));
+        contentEl.appendChild(section);
+        return section;
+    });
+    contentEl.appendChild(backToChaptersButton(book, file));
+
+    bookPage = { file, book, sections, current: -1 };
+    playerPanel.style.display = "flex";
+    if (chapterIndex > 0) sections[chapterIndex].scrollIntoView();
+    else contentEl.scrollIntoView();
+    setCurrentChapter(chapterIndex);
+}
+
+// Remembers the chapter being read, for "Continue" and for the Play button
+function setCurrentChapter(index) {
+    if (!bookPage || index === bookPage.current) return;
+    bookPage.current = index;
+    saveProgress(currentLevel, bookPage.file, index, bookPage.book.chapters[index].title);
+}
+let scrollCheckWaiting = false;
+window.addEventListener("scroll", () => {
+    if (scrollCheckWaiting) return;
+    scrollCheckWaiting = true;
+    requestAnimationFrame(() => {
+        scrollCheckWaiting = false;
+        if (!bookPage || !bookPage.sections[0].isConnected) return;
+        let index = 0;
+        bookPage.sections.forEach((section, i) => { if (section.getBoundingClientRect().top < window.innerHeight * 0.4) index = i; });
+        setCurrentChapter(index);
+    });
+}, { passive: true });
 
 // 4. TOOLTIP & AUDIO
 function getTone(pinyin) {
@@ -332,7 +393,7 @@ contentEl.addEventListener("click", (event) => {
     if (actionTarget) {
         const action = actionTarget.dataset.action;
         if (action === "open-book") openStory(currentLevel, actionTarget._file);
-        else if (action === "open-chapter") renderChapterContent(actionTarget._bookData, actionTarget._chapterData, actionTarget._file, actionTarget._chapterIndex);
+        else if (action === "open-chapter") renderBook(actionTarget._bookData, actionTarget._file, actionTarget._chapterIndex);
         else if (action === "back-to-books") renderStoriesList();
         else if (action === "back-to-chapters") renderChaptersList(actionTarget._bookData, actionTarget._file);
     }
@@ -405,13 +466,10 @@ const btnStop = document.getElementById("btn-stop");
 const speedSlider = document.getElementById("speed-slider");
 const speedLabel = document.getElementById("speed-label");
 
+// Play reads the chapter that is on the screen
 function prepareStoryAudio() {
-    stopFullStory();
-    const wordEls = document.querySelectorAll(".word-container .word");
-    if (wordEls.length === 0) { playerPanel.style.display = "none"; return; }
-    playerPanel.style.display = "flex"; playerPanel.style.flexWrap = "wrap"; playerPanel.style.gap = "10px";
     fullStoryText = ""; charMap = []; let currentIndex = 0;
-    wordEls.forEach(el => {
+    bookPage.sections[bookPage.current].querySelectorAll(".word").forEach(el => {
         const text = el.textContent;
         charMap.push({ start: currentIndex, end: currentIndex + text.length - 1, element: el.parentElement });
         fullStoryText += text; currentIndex += text.length;
@@ -420,6 +478,7 @@ function prepareStoryAudio() {
 function playFullStory() {
     if (isPaused) { window.speechSynthesis.resume(); isPaused = false; btnPlayPause.textContent = "⏸️ Pause"; return; }
     window.speechSynthesis.cancel(); 
+    prepareStoryAudio();
     fullStoryUtterance = new SpeechSynthesisUtterance(fullStoryText);
     fullStoryUtterance.lang = "zh-CN"; fullStoryUtterance.rate = parseFloat(speedSlider.value);
     const zhVoice = chineseVoice();
@@ -457,7 +516,14 @@ window.onload = () => {
 };
 
 const pinyinToggle = document.getElementById("pinyin-toggle");
-if (pinyinToggle) { pinyinToggle.addEventListener("change", (e) => document.body.classList.toggle("hide-pinyin-mode", e.target.checked)); }
+if (pinyinToggle) {
+    if (localStorage.getItem("hidePinyin") === "yes") { document.body.classList.add("hide-pinyin-mode"); pinyinToggle.checked = true; }
+    pinyinToggle.addEventListener("change", (e) => {
+        hideTooltip();
+        document.body.classList.toggle("hide-pinyin-mode", e.target.checked);
+        localStorage.setItem("hidePinyin", e.target.checked ? "yes" : "no");
+    });
+}
 
 const spacingToggle = document.getElementById("spacing-toggle");
 if (spacingToggle) {
