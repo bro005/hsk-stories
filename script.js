@@ -244,7 +244,7 @@ function makeWord(w) {
     return container;
 }
 
-function makeParagraph(sentence) {
+function makeSentence(sentence) {
     const block = document.createElement("div");
     block.className = "sentence-block";
     const line = document.createElement("div");
@@ -298,7 +298,16 @@ function renderBook(book, file, chapterIndex) {
         addLine("div", "chapter-number", number);
         addLine("h2", "chapter-name", name);
         addLine("p", "chapter-sub", [chapter.pinyin, english].filter(Boolean).join(" — "));
-        chapter.sentences.forEach(s => section.appendChild(makeParagraph(s)));
+        let paragraph = null;
+        chapter.sentences.forEach(s => {
+            // "join: true" in a story file: this sentence continues the paragraph before it
+            if (!s.join || !paragraph) {
+                paragraph = document.createElement("div");
+                paragraph.className = "book-paragraph";
+                section.appendChild(paragraph);
+            }
+            paragraph.appendChild(makeSentence(s));
+        });
         contentEl.appendChild(section);
         return section;
     });

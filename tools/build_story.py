@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build and check one story for the HSK Immersive Stories website.
 
-    python3 tools/build_story.py my-story.txt [--site PATH_TO_REPO]
+    python3 tools/build_story.py my-story.txt [--site PATH_TO_REPO] [-v]   (-v lists the automatic meanings)
 
 Reads a story in the simple text format below, adds pinyin and meanings, checks every
 word against the official HSK 3.0 list (November 2025), then writes
@@ -20,6 +20,7 @@ STORY FORMAT (see example-hsk1.txt)
     # 第一章：早饭 | Dì yī zhāng: Zǎo fàn | Chapter 1: Breakfast
     FOCUS: 地图 停 帽子                  words this chapter teaches (8-10 in a book chapter)
     小雨 起床 了。|Xiaoyu gets up.       words separated by spaces | English
+    +他 很 累。|He was tired.             + at the start: same paragraph as the line before
     他 站{station} 在 ...|...            {meaning} or {pinyin|meaning} for one place only
 """
 import csv,json,os,re,subprocess,sys
@@ -116,7 +117,7 @@ def fmt(b):
     for ci,c in enumerate(b['chapters']):
         L+=['            {',f'                title: {j(c["title"])},',f'                pinyin: {j(c["pinyin"])},',f'                translation: {j(c["translation"])},','                sentences: [']
         for si,s in enumerate(c['sentences']):
-            L+=['                    {',f'                        en: {j(s["en"])},','                        words: [']
+            L+=['                    {']+(['                        join: true,'] if s.get('join') else [])+[f'                        en: {j(s["en"])},','                        words: [']
             L+=[f'                            {{ w: {j(w["w"])}, p: {j(w["p"])}, e: {j(w["e"])} }}'+(',' if i<len(s['words'])-1 else '') for i,w in enumerate(s['words'])]
             L+=['                        ]','                    }'+(',' if si<len(c['sentences'])-1 else '')]
         L+=['                ]','            }'+(',' if ci<len(b['chapters'])-1 else '')]
@@ -158,9 +159,9 @@ def repetition(b,per):
     print('  only once (use them again in later chapters): '+' '.join(w for w in new if tot[w]==1))
     for i,ws in sorted(b.get('focus',{}).items()):
         for w in ws:
-            here=per[i].get(w,0);nxt=per[i+1].get(w,0) if i+1<len(per) else None;bad=[]
+            here=per[i].get(w,0);nxt=sum(p.get(w,0) for p in per[i+1:i+4]) if i+3<len(per) else None;bad=[]
             if here<3: bad.append(f'{here}x in its chapter (needs 3)')
-            if nxt==0: bad.append('missing in the next chapter')
+            if nxt==0: bad.append('missing in the next 3 chapters')
             if i+3<len(per) and tot[w]<8: bad.append(f'{tot[w]}x in the book (needs 8)')
             if bad: print(f'  FOCUS chapter {i+1} {w}: '+', '.join(bad))
 def main():
@@ -172,14 +173,14 @@ def main():
         ss=[];n0=total;per.append(defaultdict(int))
         for ln in body:
             zh,en=re.match(r'(.*?)\|((?:(?!\}).)*)$',ln).groups() if '{' not in ln else ((ln[:ln.rindex('|')],ln[ln.rindex('|')+1:]))
-            ws=[]
+            join=zh.startswith('+');zh=zh.lstrip('+');ws=[]
             for w,inl in toks(zh):
                 if re.fullmatch('[%s]+'%PUN,w): ws.append(dict(w=w,p='',e=''));continue
                 pp,g,s=resolve(w,inl,b);st[s][w]=st[s].get(w,0)+1;total+=len(w);words+=1;per[-1][w]+=1
                 ws.append(dict(w=w,p=pp,e=g.replace("'",'’')))
             plain=''.join(w['w'] for w in ws)
             if re.search(CONTENT,plain): flags.append(plain)
-            ss.append(dict(en=en.strip(),words=ws))
+            ss.append(dict(en=en.strip(),words=ws,**({'join':True} if join and ss else {})))
         ob['chapters'].append(dict(title=f'{t} ({e})',pinyin=p,translation=e,sentences=ss))
         print(f'  {t}: {len(ss)} sentences, {total-n0} characters')
     print(f"HSK {b['level']} {b['title']}: {total} characters, {words} words, {len(ob['chapters'])} chapters")
@@ -190,7 +191,7 @@ def main():
         if c<3: print(f'  NOTE new word {x} appears only {c} times (aim for 3 or more)')
     repetition(b,per)
     if flags: print('CHECK CONTENT:',*flags,sep='\n  ')
-    print('READ THESE automatic meanings and fix any that do not fit with WORD: or {..}\n  '+' | '.join(f'{w}={g}' for (_,w),g in auto.items()))
+    if '-v' in sys.argv: print('READ THESE automatic meanings and fix any that do not fit with WORD: or {..}\n  '+' | '.join(f'{w}={g}' for (_,w),g in auto.items()))
     for x in sorted(warn,key=str): print('  pinyin to check:',x)
     new={k:list(v) for k,v in st.items() if k.startswith('NEW')}
     if errs or new:
