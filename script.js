@@ -511,6 +511,14 @@ function stopFullStory() { window.speechSynthesis.cancel(); resetPlayerUI(); }
 function resetPlayerUI() { isPlayingFullStory = false; isPaused = false; btnPlayPause.textContent = "▶️ Play"; document.querySelectorAll('.reading-highlight').forEach(el => el.classList.remove('reading-highlight')); }
 btnPlayPause.addEventListener("click", () => { if (isPlayingFullStory && !isPaused) pauseFullStory(); else playFullStory(); });
 btnStop.addEventListener("click", stopFullStory);
+
+// Back button in the bar that stays on the screen
+document.getElementById("btn-bar-back").addEventListener("click", () => {
+    if (!bookPage) return;
+    stopFullStory();
+    renderChaptersList(bookPage.book, bookPage.file);
+    contentEl.scrollIntoView();
+});
 speedSlider.addEventListener("input", (e) => { speedLabel.textContent = `${e.target.value}x`; if (isPlayingFullStory && !isPaused) { stopFullStory(); playFullStory(); } });
 
 // 9. START APP & TOGGLES
